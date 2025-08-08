@@ -1,0 +1,14 @@
+<div class="todo-container">
+  <h2>📝 ToDo App</h2>
+
+  <input [(ngModel)]="newTask" placeholder="Add new task..." />
+  <button (click)="addTask()">Add</button>
+
+  <ul>
+    <li *ngFor="let task of tasks; let i = index" [class.completed]="task.completed">
+      <input type="checkbox" (change)="toggleTask(i)" [checked]="task.completed" />
+      {{ task.title }}
+      <button (click)="deleteTask(i)">✖</button>
+    </li>
+  </ul>
+</div>
